@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GH-RENT</title>
+    <!-- Ion Icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <link rel="stylesheet" href="contact.css">
+    <link rel="stylesheet" href="asset/css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">GH-RENT</div>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#">Listing</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="login.html"><button class="post">LOG IN</button></a>
+        </div>
+    </header>
+
+    <div class="details-container">
+
+        <!-- IMAGE -->
+        <img id="mainImage" src="https://images.unsplash.com/photo-1568605114967-8130f3a36994" class="main-image"
+            alt="Modern apartment main view">
+
+        <!-- THUMBNAILS -->
+        <div class="thumb-row">
+            <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994" onclick="changeImage(this)"
+                alt="Apartment view thumbnail">
+            <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be" onclick="changeImage(this)"
+                alt="Living room thumbnail">
+            <img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae" onclick="changeImage(this)"
+                alt="Bedroom thumbnail">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c" onclick="changeImage(this)"
+                alt="Kitchen thumbnail">
+        </div>
+
+        <!-- TITLE -->
+        <div class="top-bar">
+            <div>
+                <h2 class="house-title">Modern 3 Bedroom Apartment</h2>
+                <p class="price">GH₵ 2,500 / month</p>
+            </div>
+
+            <div class="actions">
+                <div class="action-btn">
+                    <ion-icon name="heart-outline"></ion-icon>
+                </div>
+                <div class="action-btn">
+                    <ion-icon name="share-social-outline"></ion-icon>
+                </div>
+            </div>
+        </div>
+
+        <!-- GRID -->
+        <div class="details-grid">
+
+            <!-- LEFT -->
+            <div>
+
+                <!-- OVERVIEW -->
+                <div class="detail-card">
+                    <h3>Overview</h3>
+
+                    <div class="overviews">
+                        <div class="overview">
+                            <ion-icon name="bed-outline"></ion-icon>
+                            <span>3 Beds</span>
+                        </div>
+
+                        <div class="overview">
+                            <ion-icon name="water-outline"></ion-icon>
+                            <span>2 Baths</span>
+                        </div>
+
+                        <div class="overview">
+                            <ion-icon name="car-outline"></ion-icon>
+                            <span>Parking</span>
+                        </div>
+
+                        <div class="overview">
+                            <ion-icon name="resize-outline"></ion-icon>
+                            <span>1200 sqft</span>
+                        </div>
+                    </div>
+
+                    <p class="desc">
+                        This modern apartment is located in a prime area of Accra with easy access to shops,
+                        schools, and transport. It features spacious rooms, a fitted kitchen, and 24/7 security.
+                    </p>
+                </div>
+
+                <!-- CONDITIONS -->
+                <div class="detail-card">
+                    <h3>Conditions</h3>
+                    <ul class="conditions">
+                        <li>Minimum 1 year rent required</li>
+                        <li>No pets allowed</li>
+                        <li>Advance payment required</li>
+                        <li>Water and electricity billed separately</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- RIGHT -->
+            <div>
+
+                <div class="detail-card">
+                    <h3>Agent</h3>
+
+                    <div class="agent">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Agent Kwame Mensah">
+                        <div>
+                            <p>Kwame Mensah</p>
+                            <small>Property Agent</small>
+                        </div>
+                    </div>
+
+                    <button class="btn">Contact Agent</button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MOBILE NAV -->
+    <div class="mobile-nav">
+        <!-- HOME -->
+        <div class="nav-item">
+            <a href="index.html" title="Home"><ion-icon name="home"></ion-icon></a>
+        </div>
+
+        <!-- FAVORITES -->
+        <div class="nav-item">
+            <ion-icon name="heart"></ion-icon>
+        </div>
+
+        <!-- SEARCH (CENTER) -->
+        <div class="nav-item center">
+            <ion-icon name="search"></ion-icon>
+        </div>
+
+        <!-- NOTIFICATIONS -->
+        <div class="nav-item">
+            <ion-icon name="notifications"></ion-icon>
+            <span class="badge">3</span>
+        </div>
+
+        <!-- PROFILE -->
+        <div class="menu-btn nav-item" onclick="toggleMenu()">
+            <ion-icon name="menu"></ion-icon>
+        </div>
+    </div>
+
+    <!-- SIDE MENU -->
+    <div class="side-menu" id="sideMenu">
+        <div class="menu-header">
+            <h3>Menu</h3>
+            <ion-icon name="close" class="close" onclick="toggleMenu()"></ion-icon>
+        </div>
+
+        <a href="#">Profile</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="#">Listing</a>
+        <a href="#">Settings</a>
+        <a href="login.html">Log In</a>
+    </div>
+
+    <!-- FLOATING CHAT BUTTON -->
+    <div class="chat-bubble" onclick="toggleChat()">
+        <ion-icon name="chatbubble-ellipses"></ion-icon>
+    </div>
+
+    <!-- CHAT BOX -->
+    <div class="chat-box" id="chatBox">
+        <div class="chat-header">
+            <span>GH-RENT Assistant</span>
+            <ion-icon name="close" onclick="toggleChat()"></ion-icon>
+        </div>
+
+        <div class="chat-body" id="chatBody">
+            <div class="bot-msg">Hi 👋 How can I help you find a home today?</div>
+        </div>
+
+        <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="Type a message...">
+            <button onclick="sendMessage()" title="Send message">
+                <ion-icon name="send"></ion-icon>
+            </button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- Logo & About -->
+            <div class="footer-col">
+                <h2 class="footer-logo">GH-RENT</h2>
+                <p>Find and rent verified homes across Ghana We make house hunting simple, fast, and stress-free.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Listings</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Locations -->
+            <div class="footer-col">
+                <h3>Popular Areas</h3>
+                <ul>
+                    <li><a href="#">East Legon</a></li>
+                    <li><a href="#">Airport Residential</a></li>
+                    <li><a href="#">Spintex</a></li>
+                    <li><a href="#">Tema</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <p><ion-icon name="call-outline"></ion-icon> +233 55 000 0000</p>
+                <p><ion-icon name="mail-outline"></ion-icon> info@ghrent.com</p>
+
+                <div class="socials">
+                    <ion-icon name="logo-facebook"></ion-icon>
+                    <ion-icon name="logo-instagram"></ion-icon>
+                    <ion-icon name="logo-twitter"></ion-icon>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom -->
+        <div class="footer-bottom">
+            <p>&copy; 2026 GH-RENT. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+        function toggleChat() {
+            const chat = document.getElementById("chatBox");
+            chat.style.display = (chat.style.display === "flex") ? "none" : "flex";
+        }
+
+        function sendMessage() {
+            const input = document.getElementById("chatInput");
+            const body = document.getElementById("chatBody");
+
+            if (input.value.trim() === "") return;
+
+            // user message
+            const userMsg = document.createElement("div");
+            userMsg.className = "user-msg";
+            userMsg.innerText = input.value;
+            body.appendChild(userMsg);
+
+            // fake bot reply
+            const botMsg = document.createElement("div");
+            botMsg.className = "bot-msg";
+
+            let reply = "I can help you find listings 👍";
+
+            if (input.value.toLowerCase().includes("price")) {
+                reply = "What budget range are you looking for?";
+            } else if (input.value.toLowerCase().includes("location")) {
+                reply = "Which area in Ghana are you interested in?";
+            }
+
+            setTimeout(() => {
+                botMsg.innerText = reply;
+                body.appendChild(botMsg);
+                body.scrollTop = body.scrollHeight;
+            }, 500);
+
+            input.value = "";
+            body.scrollTop = body.scrollHeight;
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const sideMenu = document.getElementById("sideMenu");
+
+            // open/close toggle
+            window.toggleMenu = function () {
+                sideMenu.classList.toggle("active");
+            };
+
+            function closeMenu() {
+                sideMenu.classList.remove("active");
+            }
+
+            // close when clicking outside
+            document.addEventListener("click", function (e) {
+                const isClickInsideMenu = sideMenu.contains(e.target);
+                const isMenuButton = e.target.closest(".menu-btn");
+
+                if (!isClickInsideMenu && !isMenuButton) {
+                    closeMenu();
+                }
+            });
+
+            // close when clicking links
+            sideMenu.querySelectorAll("a").forEach(link => {
+                link.addEventListener("click", closeMenu);
+            });
+
+        });
+
+        function handleSubmit() {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const message = document.getElementById('message').value.trim();
+            if (!name || !email || !phone || !message) {
+                alert('Please fill in all fields before sending.');
+                return;
+            }
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('message').value = '';
+            setTimeout(() => toast.classList.remove('show'), 4000);
+        }
+
+        function changeImage(img) {
+            document.getElementById("mainImage").src = img.src;
+        }
+    </script>
+</body>
+
+</html>

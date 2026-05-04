@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GH-RENT</title>
+    <!-- Ion Icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+
+    <link rel="stylesheet" href="asset/css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">GH-RENT</div>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#">Listing</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="login.html"><button class="post">LOG IN</button></a>
+        </div>
+    </header>
+
+    <section class="about">
+    
+        <!-- LEFT: image grid -->
+        <div class="image-grid">
+    
+            <div class="img-card">
+                <img src="asset/img/pexel.jpg" alt="Team working together" />
+            </div>
+    
+        </div>
+    
+        <!-- RIGHT: content -->
+        <div class="content">
+    
+            <span class="eyebrow">About US</span>
+    
+            <h2 class="heading">
+                You are welcome <br />
+                <em>to GH-RENT.</em>
+            </h2>
+    
+        <div class="about-section">
+        
+            <p class="body-text">
+                Finding a place to call home in Ghana shouldn’t be a full-time job. Whether you are looking for a sleek
+                apartment in
+                East Legon, a family home in Accra, or a beachfront getaway in Takoradi, Ghana Rent is designed to simplify the
+                search.
+            </p>
+        
+            <p class="body-text">
+                We built this platform to bridge the gap between property owners and seekers by focusing on transparency,
+                accessibility, and modern design. Our goal is to eliminate the stress of traditional house hunting, giving you a
+                curated list of properties at your fingertips.
+            </p>
+        
+            <hr>
+        
+            <p class="section-title">What we offer</p>
+        
+            <ul class="feature-list">
+                <li><strong>Verified Listings:</strong> We ensure properties are real and available, reducing fake listings.
+                </li>
+                <li><strong>Tiered Options:</strong> From budget-friendly homes to luxury estates for every lifestyle.</li>
+                <li><strong>Modern Search:</strong> Filter by location, price range, and key amenities like security and water
+                    supply.</li>
+                <li><strong>Direct Connections:</strong> Contact property managers directly for fast communication and viewings.
+                </li>
+            </ul>
+        
+            <p class="section-title">Our Mission</p>
+        
+            <p class="body-text">
+                To become the most trusted digital real estate hub in Ghana, making renting as easy as a few clicks.
+                At <strong>Ghana Rent</strong>, we don't just list houses—we help you find where you belong.
+            </p>
+        </div>
+    
+    </section>
+
+ 
+    <!-- MOBILE NAV -->
+    <div class="mobile-nav">
+        <!-- HOME -->
+        <div class="nav-item">
+            <a href="index.html" title="Home"><ion-icon name="home"></ion-icon></a>
+        </div>
+
+        <!-- FAVORITES -->
+        <div class="nav-item">
+            <ion-icon name="heart"></ion-icon>
+        </div>
+
+        <!-- SEARCH (CENTER) -->
+        <div class="nav-item center">
+            <ion-icon name="search"></ion-icon>
+        </div>
+
+        <!-- NOTIFICATIONS -->
+        <div class="nav-item">
+            <ion-icon name="notifications"></ion-icon>
+            <span class="badge">3</span>
+        </div>
+
+        <!-- PROFILE -->
+        <div class="menu-btn nav-item" onclick="toggleMenu()">
+            <ion-icon name="menu"></ion-icon>
+        </div>
+    </div>
+
+    <!-- SIDE MENU -->
+    <div class="side-menu" id="sideMenu">
+        <div class="menu-header">
+            <h3>Menu</h3>
+            <ion-icon name="close" class="close" onclick="toggleMenu()"></ion-icon>
+        </div>
+
+        <a href="#">Profile</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="#">Listing</a>
+        <a href="#">Settings</a>
+        <a href="login.hmtl">Log In</a>
+    </div>
+
+    <!-- FLOATING CHAT BUTTON -->
+    <div class="chat-bubble" onclick="toggleChat()">
+        <ion-icon name="chatbubble-ellipses"></ion-icon>
+    </div>
+
+    <!-- CHAT BOX -->
+    <div class="chat-box" id="chatBox">
+        <div class="chat-header">
+            <span>GH-RENT Assistant</span>
+            <ion-icon name="close" onclick="toggleChat()"></ion-icon>
+        </div>
+
+        <div class="chat-body" id="chatBody">
+            <div class="bot-msg">Hi 👋 How can I help you find a home today?</div>
+        </div>
+
+        <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="Type a message...">
+            <button onclick="sendMessage()" title="Send message">
+                <ion-icon name="send"></ion-icon>
+            </button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- Logo & About -->
+            <div class="footer-col">
+                <h2 class="footer-logo">GH-RENT</h2>
+                <p>Find and rent verified homes across Ghana We make house hunting simple, fast, and stress-free.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Listings</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Locations -->
+            <div class="footer-col">
+                <h3>Popular Areas</h3>
+                <ul>
+                    <li><a href="#">East Legon</a></li>
+                    <li><a href="#">Airport Residential</a></li>
+                    <li><a href="#">Spintex</a></li>
+                    <li><a href="#">Tema</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <p><ion-icon name="call-outline"></ion-icon> +233 55 000 0000</p>
+                <p><ion-icon name="mail-outline"></ion-icon> info@ghrent.com</p>
+
+                <div class="socials">
+                    <ion-icon name="logo-facebook"></ion-icon>
+                    <ion-icon name="logo-instagram"></ion-icon>
+                    <ion-icon name="logo-twitter"></ion-icon>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom -->
+        <div class="footer-bottom">
+            <p>&copy; 2026 GH-RENT. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+        function toggleChat() {
+            const chat = document.getElementById("chatBox");
+            chat.style.display = (chat.style.display === "flex") ? "none" : "flex";
+        }
+
+        function sendMessage() {
+            const input = document.getElementById("chatInput");
+            const body = document.getElementById("chatBody");
+
+            if (input.value.trim() === "") return;
+
+            // user message
+            const userMsg = document.createElement("div");
+            userMsg.className = "user-msg";
+            userMsg.innerText = input.value;
+            body.appendChild(userMsg);
+
+            // fake bot reply
+            const botMsg = document.createElement("div");
+            botMsg.className = "bot-msg";
+
+            let reply = "I can help you find listings 👍";
+
+            if (input.value.toLowerCase().includes("price")) {
+                reply = "What budget range are you looking for?";
+            } else if (input.value.toLowerCase().includes("location")) {
+                reply = "Which area in Ghana are you interested in?";
+            }
+
+            setTimeout(() => {
+                botMsg.innerText = reply;
+                body.appendChild(botMsg);
+                body.scrollTop = body.scrollHeight;
+            }, 500);
+
+            input.value = "";
+            body.scrollTop = body.scrollHeight;
+        }
+
+       document.addEventListener("DOMContentLoaded", function () {
+
+            const sideMenu = document.getElementById("sideMenu");
+
+            // open/close toggle
+            window.toggleMenu = function () {
+                sideMenu.classList.toggle("active");
+            };
+
+            function closeMenu() {
+                sideMenu.classList.remove("active");
+            }
+
+            // close when clicking outside
+            document.addEventListener("click", function (e) {
+                const isClickInsideMenu = sideMenu.contains(e.target);
+                const isMenuButton = e.target.closest(".menu-btn");
+
+                if (!isClickInsideMenu && !isMenuButton) {
+                    closeMenu();
+                }
+            });
+
+            // close when clicking links
+            sideMenu.querySelectorAll("a").forEach(link => {
+                link.addEventListener("click", closeMenu);
+            });
+
+        });
+    </script>
+</body>
+
+</html>

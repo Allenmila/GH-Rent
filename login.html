@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GH-RENT Auth</title>
+
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #5636d4, #6ea8ff);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* CARD */
+        .auth-container {
+            width: 100%;
+            max-width: 400px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* HEADER */
+        .auth-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .auth-header h2 {
+            margin-bottom: 5px;
+        }
+
+        /* TOGGLE */
+        .switch {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .switch span {
+            cursor: pointer;
+            color: #2b6fff;
+            font-weight: bold;
+        }
+
+        /* FORM */
+        .form {
+            display: none;
+        }
+
+        .form.active {
+            display: block;
+        }
+
+        .field {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            outline: none;
+        }
+
+        /* ICON INSIDE INPUT */
+        .field ion-icon {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+        }
+
+        /* BUTTON */
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: #5636d4;
+            color: #fff;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        /* FOOTER */
+        .auth-footer {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .auth-footer span {
+            color: #2b6fff;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:500px) {
+            .auth-container {
+                margin: 0 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <div class="auth-header">
+            <h2 id="formTitle">Login</h2>
+            <p>Welcome</p>
+        </div>
+
+        <!-- LOGIN -->
+        <form class="form active" id="loginForm">
+            <div class="field">
+                <input type="email" placeholder="Email">
+            </div>
+
+            <div class="field">
+                <input type="password" id="loginPass" placeholder="Password">
+                <ion-icon name="eye-outline" onclick="togglePassword('loginPass', this)"></ion-icon>
+            </div>
+
+            <button class="btn">Login</button>
+
+            <div class="auth-footer">
+                Don’t have an account?
+                <span onclick="switchForm('register')">Register</span>
+            </div>
+        </form>
+
+        <!-- REGISTER -->
+        <form class="form" id="registerForm">
+
+            <div class="field">
+                <input type="text" placeholder="Full Name">
+            </div>
+
+            <div class="field">
+                <input type="email" placeholder="Email">
+            </div>
+
+            <div class="field">
+                <input type="tel" placeholder="Phone Number">
+            </div>
+
+            <div class="field">
+                <input type="password" id="regPass" placeholder="Password">
+                <ion-icon name="eye-outline" onclick="togglePassword('regPass', this)"></ion-icon>
+            </div>
+
+            <div class="field">
+                <input type="password" id="regPass" placeholder="Confirm Password">
+                <ion-icon name="eye-outline" onclick="togglePassword('regPass', this)"></ion-icon>
+            </div>
+
+            <button class="btn">Create Account</button>
+
+            <div class="auth-footer">
+                Already have an account?
+                <span onclick="switchForm('login')">Login</span>
+            </div>
+        </form>
+
+    </div>
+
+    <script>
+
+        /* SWITCH LOGIN / REGISTER */
+        function switchForm(type) {
+            const login = document.getElementById("loginForm");
+            const register = document.getElementById("registerForm");
+            const title = document.getElementById("formTitle");
+
+            if (type === "register") {
+                login.classList.remove("active");
+                register.classList.add("active");
+                title.innerText = "Register";
+            } else {
+                register.classList.remove("active");
+                login.classList.add("active");
+                title.innerText = "Login";
+            }
+        }
+
+        /* TOGGLE PASSWORD */
+        function togglePassword(id, icon) {
+            const input = document.getElementById(id);
+
+            if (input.type === "password") {
+                input.type = "text";
+                icon.name = "eye-off-outline";
+            } else {
+                input.type = "password";
+                icon.name = "eye-outline";
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GH-RENT</title>
+    <!-- Ion Icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <link rel="stylesheet" href="contact.css">
+    <link rel="stylesheet" href="asset/css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">GH-RENT</div>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#">Listing</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="login.html"><button class="post">LOG IN</button></a>
+        </div>
+    </header>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section">
+
+        <p class="contact-eyebrow">Get In Touch</p>
+        <h2 class="contact-title">We'd love to <em>hear from you.</em></h2>
+        <p class="contact-sub">
+            Have a question about a listing, or need help finding the right home? Our team is ready to help.
+        </p>
+
+        <div class="contact-grid">
+
+            <!-- INFO CARD -->
+            <div class="contact-info">
+                <h3 class="info-heading">Contact Info</h3>
+                <p class="info-sub">
+                    Reach out through any channel — we typically respond within a few hours.
+                </p>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <ion-icon name="location-outline"></ion-icon>
+                    </div>
+                    <div>
+                        <p class="info-label">Our Office</p>
+                        <p class="info-value">14 Airport Rd, Accra, Ghana</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <ion-icon name="call-outline"></ion-icon>
+                    </div>
+                    <div>
+                        <p class="info-label">Phone</p>
+                        <p class="info-value">+233 55 000 0000</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <ion-icon name="mail-outline"></ion-icon>
+                    </div>
+                    <div>
+                        <p class="info-label">Email</p>
+                        <p class="info-value">info@ghrent.com</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <ion-icon name="time-outline"></ion-icon>
+                    </div>
+                    <div>
+                        <p class="info-label">Working Hours</p>
+                        <p class="info-value">Mon – Sat: 8am – 6pm</p>
+                    </div>
+                </div>
+
+                <div class="social-row">
+                    <a class="social-btn" href="#"><ion-icon name="logo-facebook"></ion-icon></a>
+                    <a class="social-btn" href="#"><ion-icon name="logo-instagram"></ion-icon></a>
+                    <a class="social-btn" href="#"><ion-icon name="logo-twitter"></ion-icon></a>
+                    <a class="social-btn" href="#"><ion-icon name="logo-linkedin"></ion-icon></a>
+                    <a class="social-btn" href="#"><ion-icon name="logo-youtube"></ion-icon></a>
+                    <a class="social-btn" href="#"><ion-icon name="logo-whatsapp"></ion-icon></a>
+                </div>
+            </div>
+
+            <!-- FORM CARD -->
+            <div class="contact-form-card">
+
+                <div class="form-row">
+                    <div class="field">
+                        <label for="name">Full Name</label>
+                        <input id="name" type="text" placeholder="e.g. Kwame Mensah">
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email Address</label>
+                        <input id="email" type="email" placeholder="you@example.com">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="phone">Phone Number</label>
+                    <div class="phone-wrap">
+                        <span class="phone-prefix">+233</span>
+                        <input id="phone" type="tel" placeholder="55 000 0000">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="message">Message</label>
+                    <textarea id="message" placeholder="Tell us about the home you're looking for…"></textarea>
+                </div>
+
+                <div class="submit-row">
+                    <p class="submit-note">
+                        We respect your privacy.<br>No spam, ever.
+                    </p>
+
+                    <button class="btn-submit" onclick="handleSubmit()">
+                        Send Message
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                            <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="toast" id="toast">
+                    ✅ Message sent! We'll get back to you shortly.
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- MOBILE NAV -->
+    <div class="mobile-nav">
+        <!-- HOME -->
+        <div class="nav-item">
+            <a href="index.html" title="Home"><ion-icon name="home"></ion-icon></a>
+        </div>
+
+        <!-- FAVORITES -->
+        <div class="nav-item">
+            <ion-icon name="heart"></ion-icon>
+        </div>
+
+        <!-- SEARCH (CENTER) -->
+        <div class="nav-item center">
+            <ion-icon name="search"></ion-icon>
+        </div>
+
+        <!-- NOTIFICATIONS -->
+        <div class="nav-item">
+            <ion-icon name="notifications"></ion-icon>
+            <span class="badge">3</span>
+        </div>
+
+        <!-- PROFILE -->
+        <div class="menu-btn nav-item" onclick="toggleMenu()">
+            <ion-icon name="menu"></ion-icon>
+        </div>
+    </div>
+
+    <!-- SIDE MENU -->
+    <div class="side-menu" id="sideMenu">
+        <div class="menu-header">
+            <h3>Menu</h3>
+            <ion-icon name="close" class="close" onclick="toggleMenu()"></ion-icon>
+        </div>
+
+        <a href="#">Profile</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="#">Listing</a>
+        <a href="#">Settings</a>
+        <a href="login.html">Log In</a>
+    </div>
+
+    <!-- FLOATING CHAT BUTTON -->
+    <div class="chat-bubble" onclick="toggleChat()">
+        <ion-icon name="chatbubble-ellipses"></ion-icon>
+    </div>
+
+    <!-- CHAT BOX -->
+    <div class="chat-box" id="chatBox">
+        <div class="chat-header">
+            <span>GH-RENT Assistant</span>
+            <ion-icon name="close" onclick="toggleChat()"></ion-icon>
+        </div>
+
+        <div class="chat-body" id="chatBody">
+            <div class="bot-msg">Hi 👋 How can I help you find a home today?</div>
+        </div>
+
+        <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="Type a message...">
+            <button onclick="sendMessage()" title="Send message">
+                <ion-icon name="send"></ion-icon>
+            </button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- Logo & About -->
+            <div class="footer-col">
+                <h2 class="footer-logo">GH-RENT</h2>
+                <p>Find and rent verified homes across Ghana We make house hunting simple, fast, and stress-free.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Listings</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Locations -->
+            <div class="footer-col">
+                <h3>Popular Areas</h3>
+                <ul>
+                    <li><a href="#">East Legon</a></li>
+                    <li><a href="#">Airport Residential</a></li>
+                    <li><a href="#">Spintex</a></li>
+                    <li><a href="#">Tema</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <p><ion-icon name="call-outline"></ion-icon> +233 55 000 0000</p>
+                <p><ion-icon name="mail-outline"></ion-icon> info@ghrent.com</p>
+
+                <div class="socials">
+                    <ion-icon name="logo-facebook"></ion-icon>
+                    <ion-icon name="logo-instagram"></ion-icon>
+                    <ion-icon name="logo-twitter"></ion-icon>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom -->
+        <div class="footer-bottom">
+            <p>&copy; 2026 GH-RENT. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+        function toggleChat() {
+            const chat = document.getElementById("chatBox");
+            chat.style.display = (chat.style.display === "flex") ? "none" : "flex";
+        }
+
+        function sendMessage() {
+            const input = document.getElementById("chatInput");
+            const body = document.getElementById("chatBody");
+
+            if (input.value.trim() === "") return;
+
+            // user message
+            const userMsg = document.createElement("div");
+            userMsg.className = "user-msg";
+            userMsg.innerText = input.value;
+            body.appendChild(userMsg);
+
+            // fake bot reply
+            const botMsg = document.createElement("div");
+            botMsg.className = "bot-msg";
+
+            let reply = "I can help you find listings 👍";
+
+            if (input.value.toLowerCase().includes("price")) {
+                reply = "What budget range are you looking for?";
+            } else if (input.value.toLowerCase().includes("location")) {
+                reply = "Which area in Ghana are you interested in?";
+            }
+
+            setTimeout(() => {
+                botMsg.innerText = reply;
+                body.appendChild(botMsg);
+                body.scrollTop = body.scrollHeight;
+            }, 500);
+
+            input.value = "";
+            body.scrollTop = body.scrollHeight;
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const sideMenu = document.getElementById("sideMenu");
+
+            // open/close toggle
+            window.toggleMenu = function () {
+                sideMenu.classList.toggle("active");
+            };
+
+            function closeMenu() {
+                sideMenu.classList.remove("active");
+            }
+
+            // close when clicking outside
+            document.addEventListener("click", function (e) {
+                const isClickInsideMenu = sideMenu.contains(e.target);
+                const isMenuButton = e.target.closest(".menu-btn");
+
+                if (!isClickInsideMenu && !isMenuButton) {
+                    closeMenu();
+                }
+            });
+
+            // close when clicking links
+            sideMenu.querySelectorAll("a").forEach(link => {
+                link.addEventListener("click", closeMenu);
+            });
+
+        });
+
+        function handleSubmit() {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const message = document.getElementById('message').value.trim();
+            if (!name || !email || !phone || !message) {
+                alert('Please fill in all fields before sending.');
+                return;
+            }
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('message').value = '';
+            setTimeout(() => toast.classList.remove('show'), 4000);
+        }
+    </script>
+</body>
+
+</html>
