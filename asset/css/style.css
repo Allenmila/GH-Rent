@@ -7,9 +7,9 @@
 }
 
 :root {
-    --primary-color: #5636d4;
-    --primary-color-light: #6c4cf1;
-    --secondary-color: #1b89e2;
+    --primary-color: #77258d;
+    --primary-color-light: #a47fad;
+    --secondary-color: #2596be;
     --white: #fff;
     --text-light: #555;
     --text-dark: #222;
@@ -25,37 +25,70 @@ body {
 }
 
 /* NAVBAR */
+/* NAVBAR */
 .navbar {
     position: fixed;
+    top: 0;
+    left: 0;
     width: 100%;
+    height: 85px;
     display: flex;
     justify-content: space-between;
-    padding: 20px 8%;
     align-items: center;
+    padding: 0 8%;
     background: var(--white);
     z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* LOGO */
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 60px;
+    width: auto;
+    object-fit: cover;
+    display: block;
+}
+
+/* NAV LINKS */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
 }
 
 .nav-links a {
-    margin: 0 15px;
     text-decoration: none;
     color: var(--text-light);
-    font-weight: bold;
+    font-weight: 600;
+    transition: 0.3s;
 }
 
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+/* BUTTON */
 .nav-actions .post {
     background: var(--primary-color);
     color: var(--white);
     border: none;
-    padding: 10px 15px;
-    border-radius: 8px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
 }
 
-.logo {
-    font-size: 24px;
-    font-weight: bold;
-    color: var(--primary-color);
+
+
+.logo img {
+    width: 200px;
 }
+
 
 /* HERO */
 .hero {
@@ -115,7 +148,7 @@ body {
 }
 
 .search-box button {
-    background: #6c4cf1;
+    background: var(--primary-color);
     color: white;
     border: none;
     padding: 10px 15px;
@@ -210,7 +243,7 @@ body {
     color: var(--text-dark);
 }
 
-.card-info p{
+.card-info p {
     color: var(--text-light);
 }
 
@@ -229,7 +262,7 @@ body {
     right: 20px;
     width: 55px;
     height: 55px;
-    background: linear-gradient(135deg, #452ab1, #8f6bff);
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
     border-radius: 50%;
     display: flex;
     justify-content: center;
@@ -938,6 +971,7 @@ body {
     background: #fff;
     padding: 40px;
     border-radius: 15px;
+    margin-bottom: 10px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
 }
 
@@ -1123,7 +1157,7 @@ body {
         padding: 36px 28px;
     }
 
-    .details-container{
+    .details-container {
         padding: 50px 20px;
         margin-bottom: 50px;
     }
@@ -1136,7 +1170,7 @@ body {
         height: 250px;
     }
 
-    .house-title{
+    .house-title {
         font-size: 18px;
     }
 
@@ -1146,10 +1180,10 @@ body {
 
     .desc {
         font-size: 14px;
-    
+
     }
 
-    .action-btn{
+    .action-btn {
         width: 40px;
         height: 40px;
     }
@@ -1269,7 +1303,7 @@ body {
 
     /* HOVER EFFECT */
     .nav-item ion-icon:hover {
-        color: #6c4cf1;
+        color: var(--primary-color);
         transform: translateY(-3px);
     }
 
@@ -1291,7 +1325,7 @@ body {
         position: absolute;
         width: 55px;
         height: 55px;
-        background: linear-gradient(135deg, #6c4cf1, #8f6bff);
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
         border-radius: 50%;
         top: 50%;
         left: 50%;
@@ -1441,7 +1475,7 @@ body {
     }
 
     .mobile-header ion-icon {
-        font-size: 28px;
+        font-size: 38px;
         color: var(--primary-color);
         cursor: pointer;
     }
